@@ -82,6 +82,37 @@
   });
 })();
 
+/* bv: tabs – one perspective at a time; without JavaScript every panel simply shows */
+document.querySelectorAll('.tabs').forEach(box => {
+  const tabs = [...box.querySelectorAll('[role="tab"]')];
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  const show = (index, focus) => {
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+    });
+    if (focus) tabs[index].focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => show(i));
+    tab.addEventListener('keydown', event => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (step) { event.preventDefault(); show((i + step + tabs.length) % tabs.length, true); }
+    });
+  });
+  box.classList.add('is-js');
+  show(0);
+});
+
+/* bv: split statements into words so they can light up one by one while scrolling */
+if (document.documentElement.hasAttribute('data-8b-live')) {
+  document.querySelectorAll('[data-words]').forEach(el => {
+    const words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map((word, i) => `<span class="w" style="--wi:${(i / Math.max(1, words.length - 1)).toFixed(3)}">${word.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span>`).join(' ');
+  });
+}
+
 /* motion kit (template): numbering, enter classes, smooth wheel, pausing loops off screen */
 (() => {
 const live = document.documentElement.hasAttribute('data-8b-live');
