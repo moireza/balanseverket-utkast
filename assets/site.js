@@ -43,25 +43,42 @@
   const wanted = new URLSearchParams(location.search).get('tema');
   if (wanted && topic) [...topic.options].forEach(option => { if (option.dataset.key === wanted) option.selected = true; });
   const done = form.querySelector('.contact__done');
-  const mailto = () => {
+  const copy = form.querySelector('.contact__copy');
+  const message = () => {
     const f = form.elements;
-    const subject = `Henvendelse via balanseverket.no: ${f.topic.value}`;
-    const body = [
-      `Navn: ${f.name.value}`,
-      `E-post: ${f.email.value}`,
-      `Barnehage, skole, kommune eller annet: ${f.place.value}`,
-      `Gjelder: ${f.topic.value}`,
-      '',
-      f.message.value
-    ].join('\n');
+    return {
+      subject: `Henvendelse via balanseverket.no: ${f.topic.value}`,
+      body: [
+        `Navn: ${f.name.value}`,
+        `E-post: ${f.email.value}`,
+        `Barnehage, skole, kommune eller annet: ${f.place.value}`,
+        `Gjelder: ${f.topic.value}`,
+        '',
+        f.message.value
+      ].join('\n')
+    };
+  };
+  const mailto = () => {
+    const { subject, body } = message();
     return `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
   form.mailto = mailto; // lets a test read the link without opening an e-mail program
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    location.href = mailto();
     done.hidden = false;
+    location.href = mailto();
+  });
+  /* fallback for webmail users: copy the composed message */
+  copy.addEventListener('click', async () => {
+    const { subject, body } = message();
+    const label = copy.querySelector('.m-btn-2__label');
+    try {
+      await navigator.clipboard.writeText(`Til: ${form.dataset.to}\nEmne: ${subject}\n\n${body}`);
+      label.textContent = 'Kopiert';
+    } catch {
+      label.textContent = 'Kunne ikke kopiere. Skriv til post@balanseverket.no';
+    }
   });
 })();
 
