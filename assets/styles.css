@@ -285,7 +285,7 @@ select.m-field__control { appearance: none; padding-right: 44px; background-imag
 .statement__small { max-width: 760px; margin-top: 28px; color: var(--color-3); }
 .statement__line { width: 64px; height: 4px; margin-bottom: 28px; border-radius: 2px; background: linear-gradient(90deg, var(--color-6), var(--color-5)); }
 
-/* bv: "Kjenner dere igjen" – the sayings arrive as speech bubbles beside a sticky heading */
+/* bv: "Kjenner dere igjen" – the sayings arrive as compact speech bubbles under the heading */
 .sec--compact { padding-block: clamp(48px, 5vw, 76px); }
 .know__grid { display: grid; gap: 24px; }
 .know__head { display: flex; align-items: center; gap: 16px; }
@@ -438,7 +438,7 @@ select.m-field__control { appearance: none; padding-right: 44px; background-imag
 /* bv: tabs – one perspective at a time */
 .tabs__list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
 .tabs__list button { min-height: 42px; padding: 0 18px; border: 1.5px solid var(--color-12); border-radius: var(--radius-2); background: var(--color-11); font-size: 15px; font-weight: 500; color: var(--color-3); transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
-.tabs__list button:hover { color: var(--color-2); border-color: var(--color-9); }
+@media (hover: hover) { .tabs__list button:hover, .more > summary:hover { text-shadow: var(--emph); } }
 .tabs__list button[aria-selected="true"] { background: var(--color-7); border-color: var(--color-7); color: var(--color-11); }
 .tabs:not(.is-js) .tabs__list { display: none; }
 .tabs:not(.is-js) .tab + .tab { margin-top: 24px; }
